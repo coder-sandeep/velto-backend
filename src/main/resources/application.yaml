@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: Velto
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/velto
+    username: app_user
+    password: password123
+
+  jpa:
+      hibernate:
+        ddl-auto: update
+      show-sql: true
