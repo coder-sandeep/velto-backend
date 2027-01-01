@@ -1,11 +1,9 @@
 package org.example.velto.controllers;
 
 import jakarta.validation.Valid;
-import org.example.velto.dto.AuthResponse;
-import org.example.velto.dto.SigninRequest;
-import org.example.velto.dto.SignupRequest;
-import org.example.velto.dto.UserResponse;
+import org.example.velto.dto.*;
 import org.example.velto.secirity.AuthService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,8 +24,14 @@ public class AuthController {
         return authService.signup(request);
     }
 
+    @PostMapping("/verify-otp")
+    public ResponseEntity<Void> verifyOtp(@RequestBody VerifyOtpRequest request) {
+        authService.verifyOtp(request);
+        return ResponseEntity.ok().build();
+    }
+
     @PostMapping("/signin")
-    public AuthResponse signin(@Valid @RequestBody SigninRequest request) {
-        return authService.signin(request);
+    public AuthResponse signIn(@Valid @RequestBody SigninRequest request) {
+        return authService.signIn(request);
     }
 }
